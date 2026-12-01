@@ -297,3 +297,14 @@ The platform should not receive, pool, safeguard, convert, or settle customer/se
 - Saudi Central Bank guidance on ecommerce payment technical support: https://rulebook.sama.gov.sa/ar/آلية-التعامل-مع-شركات-تقديم-خدمات-أو-دعم-عمليات-مدفوعات-التجارة-الإلكترونية
 
 This is a planning assumption pending confirmation of the actual issued document and its occupation/activity. It is not a legal determination that the proposed model is fully authorized.
+
+
+## 16. Founder-provided existing setup
+The founder reports that they already hold a Saudi Freelance Work Document with the occupation/activity wording: "إدارة وتنشيط المبيعات" (Sales Management and Promotion), and that the bank account is in the same name as the document holder.
+
+### Design implications and limitations
+- Record this as founder-provided information; the document and bank account have not been independently inspected or verified by the platform team.
+- The matching personal/bank-account name is useful for identity and payment-account consistency, but it does not establish that the bank account is approved for marketplace collections, third-party funds, escrow, split settlement, foreign exchange, or payouts.
+- The occupation wording may support sales-management/promotion services, but it must not be assumed to authorize operating a multi-vendor marketplace, acting as a commercial intermediary, collecting commissions on third-party sales, or providing payment services.
+- Before enabling seller onboarding, public marketplace transactions, commissions, or payment flows, verify the exact activity code/classification, the current validity and conditions of the Freelance Work Document, ecommerce authentication requirements, and any additional approvals with the competent Saudi authorities and qualified counsel.
+- Keep the architecture in a non-live/draft mode for payment collection and seller settlement until the legal and banking flow is approved.
