@@ -77,10 +77,10 @@ class CommunicationAPI:
                 "provider_message_id": result.provider_message_id,
                 "detail": result.detail,
             })
-        except (KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
-            return self._response(start_response, "400 Bad Request", {"error": "invalid_request", "detail": str(exc)[:200]})
         except CommunicationError as exc:
             return self._response(start_response, "422 Unprocessable Entity", {"error": "policy_or_provider_rejected", "detail": str(exc)[:200]})
+        except (KeyError, TypeError, ValueError) as exc:
+            return self._response(start_response, "400 Bad Request", {"error": "invalid_request", "detail": str(exc)[:200]})
 
     def _meta_verify(self, environ, start_response):
         from urllib.parse import parse_qs
