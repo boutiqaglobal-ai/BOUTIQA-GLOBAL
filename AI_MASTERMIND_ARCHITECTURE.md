@@ -248,3 +248,28 @@ Before launch, model unit economics without assuming guaranteed transaction volu
 - Break-even transaction volume, if there are fixed costs.
 
 The platform must communicate all fees and settlement timing to users before they agree to transact.
+
+
+## 14. Marketplace business model benchmark: Amazon + Alibaba principles
+The intended commercial direction is a marketplace platform that earns revenue as its owner, rather than a stock-owning retailer. BOUTIQA GLOBAL may combine marketplace features commonly seen across Amazon and Alibaba, while choosing its own transparent pricing and operating model.
+
+Potential revenue streams:
+- Seller referral/transaction commission on completed eligible sales, with rates varying by category or service where justified and disclosed.
+- Paid seller memberships or subscriptions for enhanced storefronts, analytics, lead tools, and business features.
+- Sponsored listings and advertising, clearly labelled and subject to ad policies.
+- Optional value-added software and business services for merchants.
+- Partner referral revenue for legitimate services (e.g. logistics or business tools), under disclosed agreements.
+
+Design constraints:
+- Do not copy another platform's fee rates or terms without market, legal, and unit-economics review.
+- Offer a clear free/basic entry path if commercially viable; charge for optional premium value.
+- Show sellers all fees, eligibility rules, billing triggers, refund terms, and settlement timing before enrollment or transaction.
+- Keep customer pricing transparent and avoid undisclosed buyer fees.
+- The platform's commission and service revenue must be separated from customer funds and seller proceeds in the ledger.
+- Payment processing, merchant onboarding/KYC, settlement, custody, and money movement must be performed only within a legally approved model and by appropriately authorized providers/parties.
+- No requirement for BOUTIQA GLOBAL to purchase goods, own inventory, or operate warehouses; sellers remain responsible for their own goods and fulfillment unless contracts explicitly provide otherwise.
+
+Benchmark note (research checked 2026-12-01):
+- Amazon Saudi Arabia publicly describes category-based referral fees, with many categories in a 5%–15% range, plus possible fulfillment, shipping, storage, and optional service costs. These are Amazon's published terms, not a recommendation for BOUTIQA GLOBAL.
+- Alibaba.com publicly offers paid seller membership tiers and advertises 0% commission on certain order types/regions, with possible service fees for some online transactions. Its pricing and terms vary by market.
+These examples demonstrate that a marketplace can monetize through commissions, memberships, advertising, and value-added services; they do not establish BOUTIQA GLOBAL's final prices or legal permissions.
