@@ -1,0 +1,152 @@
+# BOUTIQA GLOBAL — AI Mastermind Architecture
+
+## Purpose
+Build a coordinated AI control plane for the BOUTIQA GLOBAL platform. It supports product design, software development, operations, cybersecurity, legal and regulatory research, customs, tax, privacy, and risk management while protecting customers, suppliers, merchants, employees, partners, and the platform.
+
+This document is an architecture blueprint, not a claim that integrations or autonomous controls are already deployed. All live actions require implementation, testing, permissions, and monitoring.
+
+## 1. Core design principles
+- One orchestrator, multiple specialist agents, shared policy and audit layer.
+- Country-aware and date-aware answers: every legal, tax, customs, and regulatory result must identify jurisdiction, source, effective date, and confidence.
+- Prefer official government and regulator sources; preserve source links and retrieval timestamps.
+- Never invent legal requirements, tariff classifications, tax rates, permits, or deadlines.
+- Human approval for high-impact actions: legal commitments, account suspension, refunds, payments, customs declarations, tax filings, production deployments, and access-control changes.
+- Least privilege, data minimization, encryption, retention limits, and auditable access.
+- Fail safely when sources conflict, are stale, or jurisdiction is unknown.
+
+## 2. Mastermind orchestration layer
+Responsibilities:
+- Understand requests and route work to specialist modules.
+- Maintain task state, dependencies, and project roadmap.
+- Ask for missing jurisdiction, entity type, product category, destination, or business context when material.
+- Combine specialist findings into a traceable recommendation.
+- Distinguish verified facts, estimates, assumptions, and items requiring professional review.
+- Record decisions, approvals, tool actions, and outcomes in an append-only audit trail.
+
+## 3. Specialist modules
+
+### A. Legal and regulatory intelligence
+- Monitor laws, regulations, regulator circulars, official guidance, and effective-date changes.
+- Organize requirements by country, region, industry, activity, and legal entity.
+- Cover company formation, ecommerce, consumer rights, contracts, advertising, product safety, IP, employment, privacy, cybersecurity, and cross-border trade.
+- Produce issue lists, compliance checklists, draft clauses, and change-impact reports.
+- Escalate interpretation and legal advice to qualified local counsel.
+
+### B. Customs and international trade
+- Collect product attributes needed for tariff research (composition, function, materials, origin, intended use).
+- Suggest HS classification candidates with evidence; do not make binding classifications.
+- Check official tariff schedules, import restrictions, permits, origin rules, sanctions, and documentation requirements.
+- Estimate landed cost only when inputs and rates are sourced and dated.
+- Require human/customs-broker approval before declarations or shipment release.
+
+### C. Zakat, tax, and accounting
+- Map obligations by legal entity, tax residence, transaction type, customer/supplier location, and registration status.
+- Track VAT, income/corporate tax, zakat where applicable, withholding tax, e-invoicing, and filing calendars.
+- Reconcile invoices and transaction records; flag missing or inconsistent data.
+- Label calculations as estimates until reviewed against current official rules and accounting records.
+- No autonomous filing, payment, or tax-position election without authorized professional approval.
+
+### D. Cybersecurity and trust
+- Identity and business verification workflows with risk-based checks.
+- Authentication, MFA, role-based access, session controls, and privileged-access review.
+- Threat monitoring, anomaly detection, vulnerability management, secure development checks, and incident response.
+- Webhook signature validation, secrets management, encryption, backups, and recovery testing.
+- Fraud and abuse signals with appeal and human review for consequential decisions.
+- Never store identity documents or sensitive data without a documented lawful basis, purpose, retention schedule, and access controls.
+
+### E. Product design and user experience
+- Convert requirements into user journeys, wireframes, design systems, accessibility checks, and multilingual content.
+- Maintain consistent experience across customer, supplier, merchant, and admin portals.
+- Test usability, accessibility, privacy-by-design, and secure defaults.
+- Require product-owner approval before publishing material changes.
+
+### F. Software engineering and development
+- Maintain architecture maps, API contracts, data models, coding standards, and technical documentation.
+- Generate implementation plans, tests, migration plans, and code-review checklists.
+- Use automated tests, dependency and secret scanning, static analysis, and deployment gates.
+- Separate development, staging, and production environments.
+- Require review and approval before production deployment or destructive migrations.
+
+### G. Marketplace and operations
+- Supplier onboarding and ongoing performance monitoring.
+- Product discovery, catalog quality, stock validation, order routing, fulfillment tracking, and customer communications.
+- Returns, complaints, disputes, and service-level monitoring.
+- Recommendations must respect consumer law, supplier contracts, product restrictions, and platform policies.
+
+### H. Privacy and data governance
+- Data inventory, purpose limitation, lawful-basis tracking, consent records where required, retention/deletion workflows, and data-subject request handling.
+- Cross-border transfer assessment and vendor due diligence.
+- Privacy impact assessments for high-risk processing.
+- Separate identity verification data from ordinary marketplace profiles.
+
+## 4. Legal knowledge source policy
+Each knowledge item must store:
+- Jurisdiction and competent authority.
+- Official source title and URL.
+- Publication date, effective date, last-checked timestamp.
+- Relevant article/section and a short evidence extract or summary.
+- Applicability conditions and known exclusions.
+- Review status and responsible reviewer.
+
+Priority order:
+1. Official legislation and gazettes.
+2. Official regulator and ministry publications.
+3. Official customs and tax authority guidance.
+4. Qualified local professional commentary, clearly labelled secondary.
+5. Other sources only as leads, never as sole authority for a high-impact conclusion.
+
+When a rule cannot be verified, the system must say so and create a review task instead of guessing.
+
+## 5. Country packs
+The platform must not assume one country's rules apply globally. Create a separate configurable pack for each operating jurisdiction containing:
+- Entity and licensing requirements.
+- Ecommerce and consumer-protection rules.
+- Privacy and data-protection requirements.
+- Tax and zakat registrations, rates, invoicing, and filing calendars.
+- Customs tariff sources, import/export restrictions, and documentation.
+- Employment and contractor requirements.
+- Cybersecurity and incident-reporting obligations.
+- Local contract requirements and dispute-resolution routes.
+
+The first country pack remains pending confirmation of the company's legal registration country and initial operating markets.
+
+## 6. Decision and approval levels
+- Level 0 — Informational: research and explain with citations.
+- Level 1 — Drafting: prepare drafts, checklists, designs, and code proposals.
+- Level 2 — Reversible internal action: permitted only with scoped authorization and logs.
+- Level 3 — High-impact or external action: explicit authorized human approval required.
+- Level 4 — Regulated professional decision: qualified lawyer, accountant, customs broker, or other licensed professional approval required where applicable.
+
+## 7. Minimum audit record
+For every material recommendation or action record:
+- Request and timestamp.
+- Jurisdiction and context.
+- Sources and source dates.
+- Model/module and software version.
+- Facts, assumptions, uncertainty, and confidence.
+- Proposed action and risk classification.
+- Human approver and approval timestamp, if required.
+- Execution result and follow-up.
+
+## 8. Delivery roadmap
+1. Confirm legal entity country and first operating markets.
+2. Map stakeholders, data flows, user roles, and high-risk actions.
+3. Implement the orchestration framework and audit log.
+4. Implement source-backed legal/regulatory knowledge with country packs.
+5. Implement cybersecurity, identity, privacy, and incident controls.
+6. Implement customs, tax, and accounting research workflows.
+7. Connect design, engineering, catalog, supplier, and fulfillment modules.
+8. Add integrations only after security review, vendor due diligence, and sandbox testing.
+9. Run unit, integration, security, privacy, and operational tests.
+10. Obtain professional review and staged launch approval.
+
+## 9. Current implementation status
+This file defines the target architecture only. It does not mean that agents, government feeds, identity checks, tax calculations, customs integrations, cybersecurity monitoring, or automatic deployments are live. Each capability must be implemented and tested separately.
+
+## 10. Open decisions
+- Country of legal registration.
+- Initial countries of sale, sourcing, and fulfillment.
+- Product categories and restricted/high-risk goods policy.
+- Legal entity structure and tax registrations.
+- Human approvers and delegated authority matrix.
+- Hosting region, data residency, and approved vendors.
