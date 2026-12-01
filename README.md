@@ -68,3 +68,7 @@ Architecture and prototype stage. Not a live marketplace and not production-read
 
 ---
 © 2026 BOUTIQA GLOBAL
+
+## Saudi Communication Hub
+
+The Saudi-first communication core supports configurable Unifonic SMS, Meta WhatsApp Cloud API template messaging, and SMTP email adapters. It stores channel-specific marketing consent and message metadata, supports opt-out, and keeps live dispatch disabled by default. Phone calls and social DMs are not live-enabled. See SAUDI_COMMUNICATION_HUB.md and .env.example for setup and production prerequisites.
