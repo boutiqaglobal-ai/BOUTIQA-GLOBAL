@@ -150,3 +150,34 @@ This file defines the target architecture only. It does not mean that agents, go
 - Legal entity structure and tax registrations.
 - Human approvers and delegated authority matrix.
 - Hosting region, data residency, and approved vendors.
+
+
+## 11. Saudi Arabia first, global expansion by country
+Strategic decision: launch the compliance and operating model with the Kingdom of Saudi Arabia as the first country pack. Design the architecture from day one so additional countries can be added as independent, versioned country packs without rewriting the central platform.
+
+### Saudi Arabia launch pack
+Research and maintain current official requirements relevant to the actual business activities, legal entity, products, and transaction flows. Candidate authorities and source families include:
+- Ministry of Commerce and official Saudi legislation sources for company, commercial, and ecommerce requirements.
+- Zakat, Tax and Customs Authority (ZATCA) for zakat, VAT, tax, e-invoicing, customs tariffs, and customs procedures.
+- Saudi Data & AI Authority and the competent privacy authority/source for personal-data governance and applicable PDPL requirements.
+- National Cybersecurity Authority for applicable cybersecurity controls and guidance.
+- Saudi Business Center and other competent licensing authorities for relevant registrations and permits.
+- Ministry of Human Resources and Social Development for applicable employment requirements.
+- Saudi Standards, Metrology and Quality Organization and competent product regulators for product conformity and restricted goods, where applicable.
+
+This is a source map, not a conclusion that every listed requirement applies to the platform. Applicability must be assessed against the entity, business model, products, role in each transaction, and current official rules.
+
+### Global expansion model
+For every new country:
+1. Create a separate country pack with local legal sources, regulators, tax/customs rules, product restrictions, privacy rules, and licensing requirements.
+2. Map cross-border flows: seller, buyer, supplier, product origin, shipping route, importer of record, payment flow, and data transfers.
+3. Assess local entity, registration, tax, customs, consumer, product-safety, and data-protection obligations.
+4. Obtain local professional review where required.
+5. Test the country pack in a sandbox and approve it before enabling sales or automated decisions in that market.
+6. Monitor official changes and version the rules with effective dates and impact assessments.
+
+### Expansion safeguards
+- Do not switch on a country merely because its language or currency is available.
+- Keep country-specific policies, tax logic, customs logic, and user disclosures isolated and testable.
+- Block or route transactions for review when required permits, product classification, tax treatment, or legal applicability is uncertain.
+- Keep a human owner accountable for each country's compliance pack.
