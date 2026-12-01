@@ -1,57 +1,42 @@
 # BOUTIQA GLOBAL — Saudi Smart Communication Hub
 
-## Launch scope
+## Implemented software
+- Saudi mobile validation and normalization.
+- Persistent local SQLite records for channel/purpose-specific marketing consent, message metadata and inbound-event deduplication.
+- Marketing dispatch blocked unless channel-specific consent is recorded; opt-out revokes consent.
+- Live sending disabled by default.
+- Unifonic SMS REST adapter.
+- Meta WhatsApp Cloud API template-message adapter.
+- SMTP email adapter using TLS.
+- Meta webhook signature verification helper.
+- Phone-call automation and social DMs are intentionally not live-enabled.
 
-The first release is scoped to the Kingdom of Saudi Arabia only. The design is
-provider-agnostic so additional countries and approved providers can be added
-later through separate country configuration and adapter implementations.
+## Provider setup
+### SMS — Unifonic
+Requires an Unifonic account, AppSid and an approved Saudi Sender ID. API endpoint:
+https://el.cloud.unifonic.com/rest/SMS/messages
+Confirm applicant eligibility and required documents with Unifonic before paying or applying. Do not assume a freelance-work document qualifies as private-company registration.
 
-## Planned channels
+### WhatsApp — Meta Cloud API
+Requires Meta business assets, registered phone number, access token, pinned Graph API version, approved message templates and a public HTTPS webhook endpoint. Webhook hosting/configuration is not included in this library.
 
-- WhatsApp Business through an approved provider integration.
-- SMS through an appropriate Saudi provider.
-- Email through an approved email service.
-- Phone/call workflows through a telecom provider.
-- Social messaging through each platform's permitted official APIs.
+### Email — SMTP
+Requires SMTP credentials and a business-domain sender. Configure SPF, DKIM and DMARC with the domain administrator.
 
-Listing a channel here is a roadmap item, not evidence that an account, API,
-provider contract, or live integration already exists.
+## Production checklist
+1. Deploy an application behind HTTPS/TLS and implement authenticated API and webhook routes.
+2. Store credentials in a managed secret store; never commit them.
+3. Replace local SQLite with managed encrypted persistent storage.
+4. Add RBAC, MFA, rate limits, retries/queues, delivery callbacks, dead-letter review, alerts, backups and restore tests.
+5. Verify webhook signatures against raw request bodies and deduplicate event IDs.
+6. Identify the sender clearly; provide simple, free opt-out and stop marketing without undue delay.
+7. Obtain and retain verifiable, purpose- and channel-specific consent for direct marketing.
+8. Review provider contracts, data processing, transfers, retention and Saudi regulatory eligibility.
+9. Test only with provider-approved recipients.
+10. Enable BOUTIQA_LIVE_MESSAGING=true only after all approvals and checks.
 
-## Initial software boundary
+## Run tests
+python -m unittest discover -s tests -p "test_saudi_communication_hub.py" -v
 
-The first code component, `saudi_communication_hub.py`, validates requests and
-routes them through provider adapters. It does not contain provider credentials,
-does not make network requests, and does not send messages by default.
-
-Live dispatch requires all of the following:
-1. A provider selected after due diligence and applicable regulatory checks.
-2. An approved provider adapter and secure secret configuration.
-3. Explicit deployment-level enablement.
-4. Valid recipient and message-purpose checks.
-5. A lawful basis and documented permission/consent where required.
-6. Opt-out/suppression checks for marketing messages.
-7. Logging that avoids unnecessary message content and personal data.
-
-## Functional requirements
-
-- Centralized conversation and inquiry references.
-- Channel routing and provider abstraction.
-- Separate service messages from marketing messages.
-- Consent and opt-out status sourced from a controlled consent store.
-- Human review for AI-generated outbound content during the initial release.
-- Delivery status, retry policy, rate limiting, and audit events.
-- Role-based access and retention/deletion controls for personal data.
-- No automatic bulk marketing or unsolicited calling.
-
-## Saudi-first, global-ready structure
-
-Country-specific rules and providers must be isolated from the core hub. A future
-country pack may define supported channels, phone formats, approved providers,
-message templates, language, consent rules, and retention settings. A country
-must not be enabled merely by changing its country code.
-
-## Current status
-
-Prototype foundation only. No live WhatsApp, SMS, email, phone, or social
-integration is configured. No message is sent by default. Legal, privacy,
-provider, and security reviews are required before production use.
+## Readiness statement
+Core software and provider client adapters are prepared in this branch. It is not a deployed production service: provider credentials, approved Sender ID, Meta assets/templates, SMTP domain, public HTTPS webhook server, hosting, production database, monitoring and deployment are not configured. No live messages are sent by default.
