@@ -122,6 +122,8 @@ class ProductDiscoveryEngine:
             if reason in self._validate(product)
             or reason in {
                 "Product is out of stock.",
+                "Stock status is unknown.",
+                "Shipping time is unknown.",
                 "Supplier is not verified.",
                 "Supplier rating is below the configured minimum.",
                 "Estimated shipping time exceeds the configured maximum.",
