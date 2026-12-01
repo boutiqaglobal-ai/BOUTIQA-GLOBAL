@@ -184,7 +184,7 @@ For every new country:
 
 
 ## 12. Confirmed business-model correction: intermediary platform, not a retailer or warehouse
-The founder has clarified that BOUTIQA GLOBAL is intended to act as an intermediary for receiving/handling currency or payments. It does not own or store inventory, operate warehouses, or sell its own stocked products.
+The founder has clarified that BOUTIQA GLOBAL is a commercial intermediary marketplace and that the platform should receive only its own earned revenue (such as disclosed commissions, subscriptions, and advertising/service fees). It is not intended to receive or hold buyers' or sellers' funds on their behalf. It does not own or store inventory, operate warehouses, or sell its own stocked products.
 
 ### Consequences for the target architecture
 - Treat BOUTIQA GLOBAL primarily as a digital intermediary/platform, not as an inventory-owning retailer.
@@ -196,7 +196,7 @@ The founder has clarified that BOUTIQA GLOBAL is intended to act as an intermedi
 - Deprioritize warehouse, inventory ownership, stock reservation, and retailer fulfillment capabilities unless the business model later changes.
 
 ### Critical payments and licensing boundary
-Receiving, holding, converting, safeguarding, or transferring customer funds may trigger payment-services, money-services, e-money, foreign-exchange, AML/CFT, safeguarding, or other regulatory requirements depending on the exact flow and jurisdictions. The architecture must not assume that acting as an intermediary exempts the platform from licensing or regulatory obligations.
+Even if BOUTIQA GLOBAL intends to receive only its own revenue, the exact collection flow must be mapped and reviewed. Receiving, holding, converting, safeguarding, or transferring buyer/seller funds on their behalf may trigger payment-services, money-services, e-money, foreign-exchange, AML/CFT, safeguarding, or other regulatory requirements depending on the flow and jurisdictions. The architecture must not assume that acting as an intermediary exempts the platform from licensing or regulatory obligations.
 
 Before implementing live money movement, document and obtain professional review of:
 1. Who legally receives the funds and into whose account.
@@ -308,3 +308,16 @@ The founder reports that they already hold a Saudi Freelance Work Document with 
 - The occupation wording may support sales-management/promotion services, but it must not be assumed to authorize operating a multi-vendor marketplace, acting as a commercial intermediary, collecting commissions on third-party sales, or providing payment services.
 - Before enabling seller onboarding, public marketplace transactions, commissions, or payment flows, verify the exact activity code/classification, the current validity and conditions of the Freelance Work Document, ecommerce authentication requirements, and any additional approvals with the competent Saudi authorities and qualified counsel.
 - Keep the architecture in a non-live/draft mode for payment collection and seller settlement until the legal and banking flow is approved.
+
+
+## 17. Explicit founder instruction: collect platform revenue only
+The founder has explicitly confirmed the following intended money flow:
+
+- BOUTIQA GLOBAL may receive only money that is its own earned revenue, such as its agreed commission, subscription payments, advertising revenue, or disclosed fees for services it actually provides.
+- BOUTIQA GLOBAL must not receive, pool, hold, safeguard, or transfer buyers' purchase funds or sellers' proceeds on their behalf.
+- Buyer-to-seller purchase payments should be handled directly by the parties or through an appropriately authorized payment provider and a legally approved marketplace payment arrangement. Do not route those funds through the founder's personal bank account.
+- The platform's own revenue must be separately identified, invoiced/recorded, and reconciled. The platform must not describe the entire purchase amount as its revenue when only a commission or service fee belongs to it.
+- Do not activate any collection method until the bank/payment provider confirms that the account and merchant activity are permitted for the exact type of platform revenue being collected, and applicable Saudi requirements have been checked.
+- Do not assume that a personal account, matching account name, or Freelance Work Document automatically authorizes every form of commission collection, marketplace activity, or cross-border payment.
+
+This instruction narrows the intended platform role; it is not a legal opinion or confirmation that a specific bank account or payment flow is approved.
