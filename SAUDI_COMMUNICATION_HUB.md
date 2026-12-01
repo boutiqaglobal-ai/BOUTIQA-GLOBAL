@@ -40,3 +40,6 @@ python -m unittest discover -s tests -p "test_saudi_communication_hub.py" -v
 
 ## Readiness statement
 Core software and provider client adapters are prepared in this branch. It is not a deployed production service: provider credentials, approved Sender ID, Meta assets/templates, SMTP domain, public HTTPS webhook server, hosting, production database, monitoring and deployment are not configured. No live messages are sent by default.
+
+## HTTP API foundation
+The WSGI application in communication_api.py exposes GET /health, authenticated POST /v1/messages, and Meta webhook verification/notification routes at /webhooks/meta. It must run behind a production WSGI server and HTTPS reverse proxy. Set BOUTIQA_ADMIN_API_TOKEN, META_WEBHOOK_VERIFY_TOKEN and META_APP_SECRET in a secret manager. The webhook handler verifies Meta's X-Hub-Signature-256 header and records deduplicated entry IDs; connecting full inbound conversation processing and delivery-status handling remains a separate implementation task.
