@@ -47,6 +47,21 @@ Before commercial launch, the founder must verify the permitted activity and any
 
 This repository is the central workspace for BOUTIQA GLOBAL architecture, prototypes, tests, and implementation planning.
 
+
+## Saudi-First Communication Hub
+
+The first implementation milestone is a Saudi Arabia-only communication hub
+foundation. It is designed to route approved WhatsApp Business, SMS, email,
+phone, and social-channel integrations through provider adapters, while keeping
+country-specific settings separate for future expansion.
+
+The initial implementation is in `saudi_communication_hub.py`. It validates
+Saudi launch requests and defaults to preparation-only mode. No live messages
+are sent, and no provider credentials or live integrations are configured.
+See `SAUDI_COMMUNICATION_HUB.md` for scope, safeguards, and rollout
+requirements. The associated tests are in
+`tests/test_saudi_communication_hub.py`.
+
 ## Status
 
 Architecture and prototype stage. Not a live marketplace and not production-ready.
