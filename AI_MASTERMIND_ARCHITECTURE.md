@@ -321,3 +321,18 @@ The founder has explicitly confirmed the following intended money flow:
 - Do not assume that a personal account, matching account name, or Freelance Work Document automatically authorizes every form of commission collection, marketplace activity, or cross-border payment.
 
 This instruction narrows the intended platform role; it is not a legal opinion or confirmation that a specific bank account or payment flow is approved.
+
+
+## 18. Payment facilitator responsibility boundary
+The founder's intended model is that a licensed payment service provider (ميسّر/مقدم خدمات الدفع) handles the buyer-to-seller payment processing and the related regulated payment functions under its own applicable authorization and contractual arrangements. BOUTIQA GLOBAL receives only its own platform revenue.
+
+Implementation requirements:
+- Verify the provider's current authorization, permitted services, marketplace capability, and coverage of the relevant payment methods and countries.
+- The provider's contract and product design must clearly state who is merchant of record (if applicable), who contracts with sellers, who performs merchant onboarding/KYC and AML/CFT checks, who receives and settles sale proceeds, and who handles payment disputes, unauthorized transactions, refunds, chargebacks, and complaints.
+- Prefer a provider-controlled settlement flow that pays the seller directly and separately pays the platform its agreed commission only where the provider's approved marketplace product and contracts support this.
+- BOUTIQA GLOBAL must not receive, pool, hold, safeguard, convert, or transfer seller proceeds or buyer purchase funds.
+- BOUTIQA GLOBAL remains responsible for its own platform services, truthful disclosures, seller/buyer terms, privacy and security of data it controls, its own fee calculation and records, and any marketplace/consumer obligations applicable to its actual role. A payment provider's responsibility for payment execution does not automatically remove the platform's separate obligations.
+- Do not describe the provider as solely responsible for every issue. Responsibility depends on the regulated service performed, applicable rules, the actual transaction flow, and the contracts.
+- Keep integration disabled until legal/compliance review confirms the provider's authorization and the exact flow. In Saudi Arabia, assess the applicable SAMA rules and provider requirements.
+
+Reference: SAMA's Rules for Dealing with E-Commerce Payment Service and Support Providers distinguish licensed payment services from limited technical linkage/support. Technical support providers are not to perform merchant contracting/onboarding/KYC or financial settlement/deposit functions under the cited rules. This distinction must be respected when selecting any integration partner.
