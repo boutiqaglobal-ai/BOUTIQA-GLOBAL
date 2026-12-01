@@ -54,8 +54,8 @@ class ProviderAdapter(Protocol):
         """Send a validated request and return the provider message ID."""
 
 
-_SAUDI_MOBILE = re.compile(r"^\\+9665[0-9]{8}$")
-_EMAIL = re.compile(r"^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
+_SAUDI_MOBILE = re.compile(r"^\+9665[0-9]{8}$")
+_EMAIL = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 
 
 class SaudiCommunicationHub:
