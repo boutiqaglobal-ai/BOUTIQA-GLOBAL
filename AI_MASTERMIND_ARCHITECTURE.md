@@ -181,3 +181,39 @@ For every new country:
 - Keep country-specific policies, tax logic, customs logic, and user disclosures isolated and testable.
 - Block or route transactions for review when required permits, product classification, tax treatment, or legal applicability is uncertain.
 - Keep a human owner accountable for each country's compliance pack.
+
+
+## 12. Confirmed business-model correction: intermediary platform, not a retailer or warehouse
+The founder has clarified that BOUTIQA GLOBAL is intended to act as an intermediary for receiving/handling currency or payments. It does not own or store inventory, operate warehouses, or sell its own stocked products.
+
+### Consequences for the target architecture
+- Treat BOUTIQA GLOBAL primarily as a digital intermediary/platform, not as an inventory-owning retailer.
+- Prioritize onboarding and verification of merchants/sellers, buyers, and relevant service providers.
+- Focus operational workflows on order/transaction records, payment status, commission/fees if applicable, settlement/reconciliation, disputes, refunds/chargebacks, fraud prevention, and auditability.
+- Do not assume the platform takes title to goods, holds stock, controls fulfillment, or is importer of record. Determine the contractual role for each flow.
+- Product information may be displayed or processed as marketplace/listing data, but this does not mean BOUTIQA GLOBAL owns or warehouses those products.
+- Logistics, customs, product compliance, and consumer obligations must be mapped to the party legally responsible in each transaction (seller, buyer/importer, carrier, marketplace, or other party); do not automatically assign all obligations to the platform.
+- Deprioritize warehouse, inventory ownership, stock reservation, and retailer fulfillment capabilities unless the business model later changes.
+
+### Critical payments and licensing boundary
+Receiving, holding, converting, safeguarding, or transferring customer funds may trigger payment-services, money-services, e-money, foreign-exchange, AML/CFT, safeguarding, or other regulatory requirements depending on the exact flow and jurisdictions. The architecture must not assume that acting as an intermediary exempts the platform from licensing or regulatory obligations.
+
+Before implementing live money movement, document and obtain professional review of:
+1. Who legally receives the funds and into whose account.
+2. Whether funds ever enter an account controlled by BOUTIQA GLOBAL.
+3. Who holds/safeguards funds and for how long.
+4. Whether the platform converts currencies or only displays exchange-rate estimates.
+5. Who executes payouts and settlements, and through which licensed provider or bank.
+6. The platform's revenue model (commission, subscription, service fee, FX spread, or other).
+7. Refund, chargeback, dispute, and unclaimed-funds responsibilities.
+8. Applicable Saudi Central Bank and other competent regulator requirements, based on the actual operating model.
+
+Do not activate payment collection, custody, conversion, or payouts until the legal model, licensing position, provider contracts, controls, and technical security have been reviewed and approved.
+
+### Immediate product priorities
+1. Define marketplace/intermediary roles and contractual relationships.
+2. Build merchant and customer identity/business verification with privacy controls.
+3. Build transaction ledger, reconciliation, commission calculation, and dispute case management as non-live modules.
+4. Integrate payment providers only after legal and compliance approval; do not store card data.
+5. Build risk scoring, fraud monitoring, AML/CFT escalation workflows where applicable, and immutable audit trails.
+6. Keep product listing and seller fulfillment tools separate from platform-owned inventory.
