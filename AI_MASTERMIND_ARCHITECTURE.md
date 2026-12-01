@@ -217,3 +217,34 @@ Do not activate payment collection, custody, conversion, or payouts until the le
 4. Integrate payment providers only after legal and compliance approval; do not store card data.
 5. Build risk scoring, fraud monitoring, AML/CFT escalation workflows where applicable, and immutable audit trails.
 6. Keep product listing and seller fulfillment tools separate from platform-owned inventory.
+
+
+## 13. Startup model: no inventory capital; transparent platform revenue
+The intended launch model is a capital-light intermediary platform. BOUTIQA GLOBAL does not buy goods for resale, own inventory, or operate warehouses. It should not require working capital for stock purchases.
+
+### Potential platform revenue (subject to validation)
+- Clearly disclosed commission for successfully completed intermediary transactions.
+- Optional subscription tiers for value-added merchant or business services.
+- Clearly disclosed service fees for optional services actually provided.
+- Optional advertising or promoted listings, if introduced with transparent labelling and controls.
+
+No fee should be hidden, misleading, charged without a clear contractual basis, or deducted without the parties' informed agreement. Define who pays each fee, when it is earned, whether it is refundable, and how disputes are handled.
+
+### Financial and regulatory guardrails
+- A no-inventory or low-capital model does not automatically remove licensing, payment-services, consumer, tax, zakat, AML/CFT, or other regulatory obligations.
+- Distinguish platform revenue (commission/service fee) from interest, lending returns, currency-exchange spreads, and custody of customer funds.
+- Do not design interest-based income as the default revenue model. If any financing, credit, stored-value, currency conversion, or yield product is later considered, pause for separate legal, Sharia, and regulatory review.
+- Prefer a licensed payment provider's approved marketplace/split-settlement product where legally suitable; never assume the provider's license automatically covers the platform's own activities.
+- Avoid holding customer funds in the platform's own account unless the exact model has been legally assessed and all required approvals and safeguards are in place.
+- Keep payment processing disabled until the business flow, contracts, licensing position, provider due diligence, reconciliation, refunds, chargebacks, and security controls are approved.
+
+### Launch economics
+Before launch, model unit economics without assuming guaranteed transaction volume:
+- Gross transaction value.
+- Commission rate and collected platform revenue.
+- Payment-provider fees and other variable costs.
+- Refunds, chargebacks, fraud losses, support costs, and compliance costs.
+- Net contribution per completed transaction.
+- Break-even transaction volume, if there are fixed costs.
+
+The platform must communicate all fees and settlement timing to users before they agree to transact.
