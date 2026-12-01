@@ -273,3 +273,27 @@ Benchmark note (research checked 2026-12-01):
 - Amazon Saudi Arabia publicly describes category-based referral fees, with many categories in a 5%–15% range, plus possible fulfillment, shipping, storage, and optional service costs. These are Amazon's published terms, not a recommendation for BOUTIQA GLOBAL.
 - Alibaba.com publicly offers paid seller membership tiers and advertises 0% commission on certain order types/regions, with possible service fees for some online transactions. Its pricing and terms vary by market.
 These examples demonstrate that a marketplace can monetize through commissions, memberships, advertising, and value-added services; they do not establish BOUTIQA GLOBAL's final prices or legal permissions.
+
+
+## 15. Founder clarification: platform operated initially under a Freelance Work Document
+The founder has clarified that BOUTIQA GLOBAL is intended to start as a digital platform operated personally under a Saudi Freelance Work Document (وثيقة العمل الحر), rather than assuming a company has already been incorporated.
+
+### Architecture and legal treatment
+- Refer to the owner/operator as the individual freelance-document holder unless and until a legal entity is actually established.
+- Do not describe BOUTIQA GLOBAL as an incorporated company or assume it has a commercial registration.
+- Treat the platform as a digital marketplace/intermediary concept, not an inventory-owning shop.
+- Before public launch, verify that the exact freelance occupation/activity on the issued document covers the actual platform activity, marketplace/intermediation model, advertising, subscriptions, commissions, and any services offered.
+- The Saudi Ministry of Commerce has stated that ecommerce activity may be practiced under a commercial registration or a Freelance Work Document, subject to ecommerce-law compliance. The Freelance Work Platform FAQ also says eligibility depends on the activity classification and describes ecommerce documentation benefits. This does not by itself confirm that every marketplace or financial-intermediation activity is covered.
+- The exact permitted occupation, document validity, holder eligibility, ecommerce authentication requirements, bank account requirements, tax status, and any additional licenses must be checked against current official requirements before launch.
+- If the business model grows beyond the scope of the freelance activity or requires a legal entity, additional registration, or sector-specific authorization, pause expansion of that activity until the correct structure and approvals are obtained.
+
+### Payment boundary
+The platform should not receive, pool, safeguard, convert, or settle customer/seller funds merely because the owner holds a Freelance Work Document. Use an appropriately licensed payment provider for payment processing, and obtain a Saudi regulatory/legal assessment of the exact marketplace payment flow. The Saudi Central Bank's published guidance distinguishes technical integration/support from regulated payment activities; technical support must not cross into prohibited merchant onboarding/KYC, settlement, or custody functions under that guidance.
+
+### Official Saudi references to verify before launch
+- Ministry of Commerce announcement on ecommerce under a commercial registration or Freelance Work Document: https://mc.gov.sa/ar/mediacenter/News/Pages/14-04-22-01.aspx
+- Freelance Work Platform FAQs, including ecommerce activity classification: https://freelance.sa/ar/faqs
+- Saudi Business Center ecommerce authentication service: https://my.gov.sa/ar/services/352435
+- Saudi Central Bank guidance on ecommerce payment technical support: https://rulebook.sama.gov.sa/ar/آلية-التعامل-مع-شركات-تقديم-خدمات-أو-دعم-عمليات-مدفوعات-التجارة-الإلكترونية
+
+This is a planning assumption pending confirmation of the actual issued document and its occupation/activity. It is not a legal determination that the proposed model is fully authorized.
