@@ -77,3 +77,14 @@ The Saudi-first communication core supports configurable Unifonic SMS, Meta What
 
 The target architecture and phased implementation plan for the coordinated AI operating layer are documented in [AI_MASTERMIND_ARCHITECTURE.md](AI_MASTERMIND_ARCHITECTURE.md). It covers specialist agents for marketplace operations, supplier intelligence, marketing, design, customer support, analytics, security, and compliance, with permission boundaries, auditability, approval gates, and a Saudi-first rollout. This is an architecture plan; it does not imply that autonomous agents or production integrations are already deployed.
 
+## AI Mastermind foundation (development branch)
+
+The first executable coordination layer is in `mastermind_core.py`. It provides a registry for specialist agents, a deterministic allowlist policy engine, Saudi-first country scope, a global kill switch, idempotency protection, and a SQLite audit trail that filters sensitive metadata keys. Task evaluation is dry-run only and does not execute external side effects.
+
+Run the test suite with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+This is a development foundation, not a deployed autonomous service. Messaging, paid advertising, payment collection, seller verification, payouts, and production deployments remain disabled pending separate integrations, security testing, and required approvals.
