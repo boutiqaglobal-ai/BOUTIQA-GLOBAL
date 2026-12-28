@@ -336,3 +336,57 @@ Implementation requirements:
 - Keep integration disabled until legal/compliance review confirms the provider's authorization and the exact flow. In Saudi Arabia, assess the applicable SAMA rules and provider requirements.
 
 Reference: SAMA's Rules for Dealing with E-Commerce Payment Service and Support Providers distinguish licensed payment services from limited technical linkage/support. Technical support providers are not to perform merchant contracting/onboarding/KYC or financial settlement/deposit functions under the cited rules. This distinction must be respected when selecting any integration partner.
+
+
+## 19. Always-on autonomous operating model
+
+The Mastermind should coordinate these specialist capabilities as one controlled operating system:
+
+- **Growth and marketing:** research audiences, draft SEO pages and campaigns, generate creative briefs, measure acquisition and conversion, and continuously recommend improvements. Publishing and paid spend require approved channel access, budgets, and policy checks.
+- **Supplier and merchant acquisition:** discover potential independent sellers from permitted public sources, enrich lead records, score evidence, prepare invitations, and track onboarding. Do not claim a seller is verified or send bulk outreach without lawful basis, consent/opt-out controls, and approved provider configuration.
+- **Design and product experience:** analyse usability and accessibility, propose storefront and dashboard improvements, generate design assets where suitable, and prepare tested code changes. Production releases require CI checks and release authorization.
+- **Marketplace operations:** monitor catalog quality, seller response, order state, service levels, and exceptions; automate only reversible tasks that are within policy.
+- **Customer care:** provide 24/7 first-line assistance using approved policies and verified transaction data; route disputes, suspected fraud, legal threats, safety concerns, and payment issues to an authorized human.
+- **Analytics and optimization:** measure traffic, conversion, retention, seller activation, support quality, campaign ROI, reliability, and unit economics. Recommendations must be based on measured data rather than invented outcomes.
+- **Security and compliance monitoring:** continuously check configuration, permissions, consent, vulnerabilities, policy changes, and anomalous activity; create alerts and safe pauses when thresholds are crossed.
+
+## 20. Agent registry and task contract
+
+Every agent must be registered with:
+- Stable agent ID, owner, version, purpose, and allowed tools.
+- Input and output schemas with validation.
+- Read scopes, write scopes, country scope, and data classification.
+- Allowed automatic actions and explicit approval requirements.
+- Budget, rate, concurrency, and time limits.
+- Timeout, retry, fallback, and escalation behavior.
+- Evaluation suite, success metrics, and last review date.
+
+Every task should carry a unique task ID, initiating event, actor, country (SA at initial launch), policy version, idempotency key, data references, requested outcome, risk class, deadline, and final verified status. Agent output is a proposal until policy checks authorize execution.
+
+## 21. Autonomous improvement loop
+
+1. Collect first-party, consented and privacy-minimised performance signals.
+2. Compare results against defined KPIs and baseline periods.
+3. Identify a specific bottleneck and propose a bounded experiment.
+4. Check the experiment for privacy, fairness, legal, security, brand, and cost risks.
+5. Require approval when the experiment affects paid spend, public claims, pricing, contracts, or material user experience.
+6. Run the experiment in a sandbox or limited cohort with rollback criteria.
+7. Evaluate statistical and operational evidence; do not treat correlation as causation.
+8. Keep, revise, or roll back the change and record the rationale.
+9. Add regression tests so improvements do not silently break existing behavior.
+
+Agents must not self-grant permissions, raise their own budgets, disable safety checks, change payment destinations, or deploy unreviewed code.
+
+## 22. Initial implementation sequence for this repository
+
+The first engineering slice should be built inside the existing repository and should not replace existing modules:
+
+1. Inspect and test the current communication hub and API; preserve live messaging disabled by default.
+2. Add a small typed agent/task registry and policy decision interface, with no external side effects.
+3. Add a durable audit-event interface and a local test implementation; redact tokens, credentials, message bodies, and unnecessary personal data.
+4. Add a scheduler interface that can run dry-run tasks and enforce per-agent limits.
+5. Add tests for denied actions, missing consent, country restrictions, idempotency, budget limits, and kill-switch behavior.
+6. Integrate specialist workflows one at a time behind feature flags and provider sandbox credentials.
+7. Only after tests, monitoring, provider approvals, and deployment controls are in place, enable narrowly scoped production actions.
+
+This sequence is a development target. It does not state that the registry, policy engine, scheduler, agents, campaigns, or production services are already implemented.
