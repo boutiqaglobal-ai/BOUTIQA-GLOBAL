@@ -390,3 +390,6 @@ The first engineering slice should be built inside the existing repository and s
 7. Only after tests, monitoring, provider approvals, and deployment controls are in place, enable narrowly scoped production actions.
 
 This sequence is a development target. It does not state that the registry, policy engine, scheduler, agents, campaigns, or production services are already implemented.
+
+## 23. Implemented foundation in the current development branch
+The repository now includes `mastermind_core.py` with a specialist-agent registry, task contract, deterministic dry-run policy engine, high-impact approval classification, Saudi-first country scope, global kill switch, idempotency-key rejection, and a SQLite audit log that filters sensitive metadata keys. `tests/test_mastermind_core.py` covers these safeguards. The root README documents how to run the suite. This foundation evaluates and records task proposals only; it does not execute agent tools or external side effects. Hosted CI execution has not yet been confirmed for this branch.
